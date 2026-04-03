@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | URL Obfuscation Tool</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <h1>URL Obfuscation Tool</h1>
+  </header>
+
+  <main class="auth-container">
+    <section class="panel auth-panel">
+      <h2>Login</h2>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-wrap">
+            {% for category, message in messages %}
+              <p class="flash {{ category }}">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" class="auth-form">
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <p class="switch-link">No account? <a href="{{ url_for('register') }}">Register here</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>URL Obfuscation Tool</p>
+  </footer>
+</body>
+</html>

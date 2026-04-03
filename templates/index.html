@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Obfuscation Tool</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <h1>URL Obfuscation Tool</h1>
+  </header>
+
+  <main class="main-layout">
+    <section class="panel workspace-panel">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="obfuscate">🔒 Obfuscate</button>
+        <button class="tab-btn" data-tab="deobfuscate">🔓 De-obfuscate</button>
+        <button class="tab-btn" data-tab="history">📋 History</button>
+      </div>
+
+      <section class="tab-content active" id="obfuscate">
+        <form class="tool-form" id="obfuscateForm">
+          <label>Original URL</label>
+          <input type="url" name="url" id="sourceUrl" placeholder="https://example.com" required>
+
+          <label>Obfuscation Level</label>
+          <select name="level" required>
+            <option value="1">Level 1 - Base64</option>
+            <option value="2">Level 2 - Base64 + ROT13</option>
+            <option value="3">Level 3 - AES-256</option>
+          </select>
+
+          <label>Secret Key (Optional for Level 3)</label>
+          <input type="text" name="secret_key" placeholder="Leave empty to auto-generate for Level 3">
+
+          <button type="submit" class="btn">Obfuscate URL</button>
+          <button type="button" class="btn secondary" id="analyzeBtn">Analyze Security</button>
+        </form>
+      </section>
+
+      <section class="tab-content" id="deobfuscate">
+        <form class="tool-form" id="deobfuscateForm">
+          <label>Obfuscated Text</label>
+          <textarea name="obfuscated_text" required></textarea>
+
+          <label>De-obfuscation Level</label>
+          <select name="level" required>
+            <option value="1">Level 1 - Base64</option>
+            <option value="2">Level 2 - Base64 + ROT13</option>
+            <option value="3">Level 3 - AES-256</option>
+          </select>
+
+          <label>Secret Key (Required for Level 3)</label>
+          <input type="text" name="secret_key" placeholder="Enter Level 3 key">
+
+          <button type="submit" class="btn">De-obfuscate URL</button>
+        </form>
+      </section>
+
+      <section class="tab-content" id="history">
+        <h3>URL Obfuscation History</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Original URL</th>
+                <th>Obfuscated URL</th>
+                <th>Level</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in history %}
+                <tr>
+                  <td class="truncate">{{ item.original_url }}</td>
+                  <td class="truncate"><span id="obf{{ item.id }}">{{ item.obfuscated_url }}</span></td>
+                  <td>L{{ item.level }}</td>
+                  <td>{{ item.created_at }}</td>
+                  <td class="action-cell">
+                    <button class="btn mini copy-btn" data-copy="obf{{ item.id }}">Copy</button>
+                    <button class="btn mini danger delete-btn" data-entry-id="{{ item.id }}">Delete</button>
+                  </td>
+                </tr>
+              {% else %}
+                <tr>
+                  <td colspan="5">No history found. Start by obfuscating a URL.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <aside class="panel insights-panel">
+      <h2>Security Insights</h2>
+      <p class="muted">AI analysis using Gemini 2.5 Flash-Lite (with rule-based fallback).</p>
+      <div id="insightContent" class="insight-content">
+        <p>Run analysis to view phishing indicators, risk score, and recommended obfuscation level.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>URL Obfuscation Tool</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

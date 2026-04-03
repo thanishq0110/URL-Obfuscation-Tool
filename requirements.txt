@@ -1,0 +1,6 @@
+flask
+flask-session
+bcrypt
+pycryptodome
+google-generativeai
+python-dotenv
